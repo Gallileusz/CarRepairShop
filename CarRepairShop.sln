@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.3.11218.70 d18.3
+VisualStudioVersion = 18.3.11218.70
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarRepairShop", "CarRepairShop\CarRepairShop.csproj", "{9C3E0DCB-D672-405C-AFE3-2BB417DAD6F5}"
 EndProject
@@ -18,6 +18,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarRepairShop.Library", "CarRepairShop.Library\CarRepairShop.Library.csproj", "{5D51A628-18F9-42B5-A473-413D2CAC16DB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarRepairShop.Settings", "CarRepairShop.Settings\CarRepairShop.Settings.csproj", "{00B72DE4-4D78-46D6-92C1-678BFCB8C009}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarRepairShop.UnitTests", "CarRepairShop.UnitTests\CarRepairShop.UnitTests.csproj", "{5D21DB80-EB0D-4318-BC73-84072549C73D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -57,6 +59,10 @@ Global
 		{00B72DE4-4D78-46D6-92C1-678BFCB8C009}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{00B72DE4-4D78-46D6-92C1-678BFCB8C009}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{00B72DE4-4D78-46D6-92C1-678BFCB8C009}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5D21DB80-EB0D-4318-BC73-84072549C73D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D21DB80-EB0D-4318-BC73-84072549C73D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D21DB80-EB0D-4318-BC73-84072549C73D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5D21DB80-EB0D-4318-BC73-84072549C73D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
