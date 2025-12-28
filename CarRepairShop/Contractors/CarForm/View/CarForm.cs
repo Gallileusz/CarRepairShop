@@ -45,7 +45,7 @@ namespace CarRepairShop.Contractors.CarForm.View
                     {
                         BrandName = txtBrandName.Text,
                         ModelName = txtModelName.Text,
-                        VIN = int.TryParse(txtVIN.Text, out int vin) ? vin : 0,
+                        VIN = txtVIN.Text,
                         Year = int.TryParse(txtYear.Text, out int year) ? year : 0,
                         LicensePlate = txtLicensePlate.Text,
                         EngineCapacity = int.TryParse(txtEngineCapacity.Text, out int engineCapacity) ? engineCapacity : 0,
@@ -74,8 +74,8 @@ namespace CarRepairShop.Contractors.CarForm.View
                 {
                     txtBrandName.Text = value.Data.BrandName ?? string.Empty;
                     txtModelName.Text = value.Data.ModelName ?? string.Empty;
-                    txtVIN.Text = value.Data.VIN.ToString();
-                    txtYear.Text = value.Data.Year.ToString();
+                    txtVIN.Text = value.Data.VIN ?? string.Empty;
+                    txtYear.Text = value.Data.Year.ToString() ?? string.Empty;
                     txtLicensePlate.Text = value.Data.LicensePlate ?? string.Empty;
                     txtEngineCapacity.Text = value.Data.EngineCapacity.ToString();
                     txtMileage.Text = value.Data.Mileage.ToString();

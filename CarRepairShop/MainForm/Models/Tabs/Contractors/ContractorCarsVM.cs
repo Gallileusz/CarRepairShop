@@ -9,7 +9,7 @@ namespace CarRepairShop.MainForm.Models.Tabs.Contractors
         public int ContractorID { get; set; }
         public string BrandName { get; set; }
         public string ModelName { get; set; }
-        public int VIN { get; set; }
+        public string VIN { get; set; }
         public int Year { get; set; }
         public string LicensePlate { get; set; }
         public string FuelType { get; set; }

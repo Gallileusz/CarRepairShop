@@ -97,7 +97,7 @@ namespace CarRepairShop.Warehouse.ConsumableMaterial.Presenter
                 _view.ShowMessage(Translations.ConsumableMaterial.ProvideMaterialName); return true;
             }
 
-            if (consumableMaterial.Quantity <= 0)
+            if (consumableMaterial.Quantity < 0)
             {
                 _view.ShowMessage(Translations.ConsumableMaterial.CorrectMaterialQuantity); return true;
             }

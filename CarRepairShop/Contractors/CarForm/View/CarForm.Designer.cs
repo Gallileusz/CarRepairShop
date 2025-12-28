@@ -151,6 +151,7 @@
             // 
             // cmbFuelTypes
             // 
+            cmbFuelTypes.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             resources.ApplyResources(cmbFuelTypes, "cmbFuelTypes");
             cmbFuelTypes.FormattingEnabled = true;
             cmbFuelTypes.Name = "cmbFuelTypes";

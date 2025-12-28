@@ -125,9 +125,7 @@ namespace CarRepairShop.Users.PermissionsForm.Presenter
                 new Domain.Entities.Permissions { ID = 2, Name = Library.Texts.PermissionsForm.PermissionCRM },
                 new Domain.Entities.Permissions { ID = 3, Name = Library.Texts.PermissionsForm.PermissionServices },
                 new Domain.Entities.Permissions { ID = 4, Name = Library.Texts.PermissionsForm.PermissionWarehouse },
-                new Domain.Entities.Permissions { ID = 5, Name = Library.Texts.PermissionsForm.PermissionStatistics },
                 new Domain.Entities.Permissions { ID = 6, Name = Library.Texts.PermissionsForm.PermissionUsers },
-                new Domain.Entities.Permissions { ID = 7, Name = Library.Texts.PermissionsForm.PermissionSettings }
             };
     }
 }

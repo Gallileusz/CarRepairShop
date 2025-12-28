@@ -83,10 +83,6 @@ namespace CarRepairShop.Contractors.CarForm.Presenter
             {
                 _view.ShowMessage(Translations.CarForm.FillProductionYearField); return true;
             }
-            if (string.IsNullOrEmpty(car.VIN.ToString()))
-            {
-                _view.ShowMessage(Translations.CarForm.FillVINField); return true;
-            }
             if (string.IsNullOrEmpty(car.LicensePlate))
             {
                 _view.ShowMessage(Translations.CarForm.FillLicensePlateField); return true;

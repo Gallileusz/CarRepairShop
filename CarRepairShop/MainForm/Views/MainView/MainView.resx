@@ -623,7 +623,7 @@
     <value>4, 3, 4, 3</value>
   </data>
   <data name="pnlBody.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1197, 650</value>
+    <value>1197, 739</value>
   </data>
   <data name="pnlBody.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -647,7 +647,7 @@
     <value>7, 15</value>
   </data>
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>1197, 705</value>
+    <value>1197, 794</value>
   </data>
   <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 3, 4, 3</value>

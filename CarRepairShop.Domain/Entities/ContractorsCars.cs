@@ -20,7 +20,7 @@ namespace CarRepairShop.Domain.Entities
         public string ModelName { get; set; }
 
         [Column("VIN")]
-        public int VIN { get; set; }
+        public string VIN { get; set; }
 
         [Column("Year")]
         public int Year { get; set; }

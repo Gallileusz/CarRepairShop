@@ -87,7 +87,9 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.User
 
         private void AddUser(object sender, EventArgs e)
         {
-            if (!_currentUser.HasPermission(Utilities.Permissions.PermissionTabs.Users, Utilities.Permissions.PermissionType.AllowEdit)) return;
+            if (!_currentUser.HasPermission(
+                Utilities.Permissions.PermissionTabs.Users,
+                Utilities.Permissions.PermissionType.AllowEdit)) return;
 
             var newUserModel = _view.OpenUsersForm(null);
 
@@ -105,7 +107,8 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.User
             if (_genericRepo.Insert(newUser) > 0)
             {
                 _usersList.Add(newUser);
-                _view.ShowMessage(string.Format(Library.Texts.MainView.Users.UserHasBeenAdded, newUser.Name, newUser.Surname));
+                _view.ShowMessage(string.Format(
+                    Library.Texts.MainView.Users.UserHasBeenAdded, newUser.Name, newUser.Surname));
 
                 var loginCredentials = new UserCredentials
                 {

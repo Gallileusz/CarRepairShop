@@ -176,6 +176,13 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Contractors
 
             if (_view.SelectedContractorID < 0) return;
 
+            var taskMappings = _genericRepo.GetSingle<CRM_Task>($"WHERE {nameof(CRM_Task.ContractorID)} = {_view.SelectedContractorID}");
+
+            if (taskMappings != null)
+            {
+                _view.ShowMessage(Translations.MainView.Contractors.CarHasTaskMappingsError); return;
+            }
+
             var contractor = _contractors.FirstOrDefault(x => x.ID == _view.SelectedContractorID);
             var contractorsCars = _cars.Where(x => x.ContractorID == _view.SelectedContractorID).ToList();
 
@@ -210,15 +217,22 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Contractors
 
             var contractor = _contractors.FirstOrDefault(x => x.ID == _view.SelectedContractorID);
 
-            var result = _view.OpenCarForm(null, string.Format(Translations.MainView.Contractors.AddNewCar, contractor.Name, contractor.Surname));
+            var result = _view.OpenCarForm(
+                null,
+                string.Format(
+                    Translations.MainView.Contractors.AddNewCar,
+                    contractor.Name,
+                    contractor.Surname));
 
             if (result.OperationConfirmed != DialogResult.Yes) return;
 
-            if (result.Data == null) return;
+            var contractorsCar = result.Data;
 
-            result.Data.ContractorID = _view.SelectedContractorID;
+            if (contractorsCar is null) return;
 
-            if (result.Data == null || IsCarInvalid(result.Data)) return;
+            contractorsCar.ContractorID = _view.SelectedContractorID;
+
+            if (IsCarInvalid(contractorsCar)) return;
 
             if (_genericRepo.Insert(result.Data) > 0)
             {
@@ -247,6 +261,7 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Contractors
             if (result.Data == null) return;
 
             result.Data.ContractorID = _view.SelectedContractorID;
+            result.Data.ID = car.ID;
 
             if (car == result.Data || IsCarInvalid(result.Data)) return;
 
