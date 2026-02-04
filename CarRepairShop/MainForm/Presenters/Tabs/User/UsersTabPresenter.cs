@@ -70,6 +70,9 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.User
 
             if (!string.IsNullOrEmpty(_view.SearchedSurname))
                 _filteredUsersList = _filteredUsersList.Where(x => x.Surname.ToLower().Contains(_view.SearchedSurname.ToLower())).ToList();
+
+            if (_filteredUsersList?.Any() == false)
+                _filteredUsersList = new List<Domain.Entities.Users>();
         }
 
         private void OnFormLoad(object sender, EventArgs e)

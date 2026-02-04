@@ -12,6 +12,8 @@ namespace CarRepairShop.Contractors.FuelTypesList.View
         event EventHandler EditFuelTypeButtonClicked;
         event EventHandler DeleteFuelTypeButtonClicked;
         event EventHandler CloseButtonClicked;
+        event EventHandler<FormClosingEventArgs> FormIsClosing;
+
         void LoadFuelTypesToGrid(List<FuelTypes> fuelTypes);
         int SelectedID { get; }
         void ShowMessage(string message);

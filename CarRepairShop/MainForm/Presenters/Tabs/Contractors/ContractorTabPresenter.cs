@@ -92,7 +92,7 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Contractors
             if (!string.IsNullOrEmpty(_view.SearchedContractorSurname))
                 filtered = filtered.Where(x => x.Surname.ToLower().Contains(_view.SearchedContractorSurname.ToLower())).ToList();
 
-            return filtered;
+            return filtered ?? new List<Domain.Entities.Contractors>();
         }
 
         private List<ContractorCarsVM> GetFilteredCarsVMs()
@@ -107,12 +107,12 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Contractors
             if (!string.IsNullOrEmpty(_view.SearchedCarModelName))
                 filteredCars = filteredCars.Where(x => x.ModelName.ToLower().Contains(_view.SearchedCarModelName.ToLower())).ToList();
 
-            return filteredCars.Select(x => new ContractorCarsVM(x, _fuelTypes)).ToList();
+            return filteredCars.Select(x => new ContractorCarsVM(x, _fuelTypes)).ToList() ?? new List<ContractorCarsVM>();
         }
 
         private void ContractorChanged(object sender, EventArgs e)
         {
-            if (_view.SelectedContractorID < 0) return;
+            if (_view.SelectedContractorID <= 0) return;
 
             _view.LoadContractorsCarsToGrid(GetFilteredCarsVMs());
         }
@@ -144,7 +144,7 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Contractors
         {
             if (!_currentUser.HasPermission(PermissionTabs.Contractors, PermissionType.AllowEdit)) return;
 
-            if (_view.SelectedContractorID < 0) return;
+            if (_view.SelectedContractorID <= 0) return;
 
             var contractor = _contractors.FirstOrDefault(x => x.ID == _view.SelectedContractorID);
 
@@ -174,7 +174,7 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Contractors
         {
             if (!_currentUser.HasPermission(PermissionTabs.Contractors, PermissionType.AllowEdit)) return;
 
-            if (_view.SelectedContractorID < 0) return;
+            if (_view.SelectedContractorID <= 0) return;
 
             var taskMappings = _genericRepo.GetSingle<CRM_Task>($"WHERE {nameof(CRM_Task.ContractorID)} = {_view.SelectedContractorID}");
 
@@ -213,7 +213,7 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Contractors
         {
             if (!_currentUser.HasPermission(PermissionTabs.Contractors, PermissionType.AllowEdit)) return;
 
-            if (_view.SelectedContractorID < 0) return;
+            if (_view.SelectedContractorID <= 0) return;
 
             var contractor = _contractors.FirstOrDefault(x => x.ID == _view.SelectedContractorID);
 
@@ -249,7 +249,7 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Contractors
         {
             if (!_currentUser.HasPermission(PermissionTabs.Contractors, PermissionType.AllowEdit)) return;
 
-            if (_view.SelectedContractorID < 0 || _view.SelectedCarID < 0) return;
+            if (_view.SelectedContractorID <= 0 || _view.SelectedCarID <= 0) return;
 
             var contractor = _contractors.FirstOrDefault(x => x.ID == _view.SelectedContractorID);
             var car = _cars.FirstOrDefault(x => x.ID == _view.SelectedCarID);
@@ -282,7 +282,7 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Contractors
         {
             if (!_currentUser.HasPermission(PermissionTabs.Contractors, PermissionType.AllowEdit)) return;
 
-            if (_view.SelectedContractorID < 0 || _view.SelectedCarID < 0) return;
+            if (_view.SelectedContractorID <= 0 || _view.SelectedCarID <= 0) return;
 
             var car = _cars.FirstOrDefault(x => x.ID == _view.SelectedCarID);
 

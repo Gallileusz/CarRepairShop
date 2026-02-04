@@ -45,7 +45,7 @@ BEGIN
         [ContractorID] INT NOT NULL,
         [BrandName] NVARCHAR(255) NOT NULL,
         [ModelName] NVARCHAR(255) NOT NULL,
-        [VIN] INT NOT NULL,
+        [VIN] NVARCHAR(255) NULL,
         [Year] INT NOT NULL,
         [LicensePlate] NVARCHAR(255) NOT NULL,
         [FuelTypeID] INT NOT NULL,
@@ -60,6 +60,7 @@ IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Co
 BEGIN
     CREATE TABLE [dbo].[ConsumableMaterials] (
         ID INT PRIMARY KEY IDENTITY(1,1),
+        MaterialTypeID INT NOT NULL,
         Name NVARCHAR(255) NOT NULL,
         Quantity INT NOT NULL
     );

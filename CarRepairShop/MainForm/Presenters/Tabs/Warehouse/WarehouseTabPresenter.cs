@@ -97,7 +97,7 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Warehouse
         {
             if (!_currentUser.HasPermission(Utilities.Permissions.PermissionTabs.Warehouse, Utilities.Permissions.PermissionType.AllowEdit)) return;
 
-            if (_view.SelectedID < 0) return;
+            if (_view.SelectedID <= 0) return;
 
             var selectedMaterial = _consumableMaterials.FirstOrDefault(x => x.ID == _view.SelectedID);
 
@@ -169,6 +169,11 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Warehouse
             if (changesAccured != DialogResult.Yes) return;
 
             _materialTypes = _genericRepo.GetAll<MaterialTypes>().OrderBy(x => x.ID).ToList();
+            if (!_materialTypes.Any(x => x.ID == 0))
+                _materialTypes.Add(new MaterialTypes() { ID = 0, Name = $"<-- {Translations.MainView.Warehouse.All} -->" });
+
+            _materialTypes = _materialTypes.OrderBy(x => x.ID).ToList();
+
             _view.LoadMaterialTypesToCombobox(_materialTypes);
         }
 

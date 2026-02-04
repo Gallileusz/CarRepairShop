@@ -18,6 +18,7 @@ namespace CarRepairShop.Contractors.FuelTypesList.View
         public event EventHandler EditFuelTypeButtonClicked;
         public event EventHandler DeleteFuelTypeButtonClicked;
         public event EventHandler CloseButtonClicked;
+        public event EventHandler<FormClosingEventArgs> FormIsClosing;
 
         public int SelectedID => dgv.CurrentRow?.DataBoundItem is FuelTypes fuelType ? fuelType.ID : 0;
 
@@ -73,5 +74,7 @@ namespace CarRepairShop.Contractors.FuelTypesList.View
         private void btnDelete_Click(object sender, EventArgs e) => DeleteFuelTypeButtonClicked?.Invoke(sender, e);
 
         private void btnClose_Click(object sender, EventArgs e) => CloseButtonClicked?.Invoke(sender, e);
+
+        private void FuelTypesList_FormClosing(object sender, FormClosingEventArgs e) => FormIsClosing?.Invoke(sender, e);
     }
 }

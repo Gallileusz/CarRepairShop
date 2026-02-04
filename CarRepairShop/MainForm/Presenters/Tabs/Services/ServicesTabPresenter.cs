@@ -58,6 +58,8 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Services
                 _view.ShowMessage(Translations.MainView.Services.MissingEditPermissions); return;
             }
 
+            if (_view.SelectedServiceID <= 0) return;
+
             var service = _servicesList.FirstOrDefault(x => x.ID == _view.SelectedServiceID);
 
             if (service == null)
@@ -104,6 +106,8 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Services
         {
             if (!_currentUser.HasPermission(Utilities.Permissions.PermissionTabs.Services, Utilities.Permissions.PermissionType.AllowEdit)) return;
 
+            if (_view.SelectedServiceID <= 0) return;
+
             var serviceBeforeUpdate = _servicesList.FirstOrDefault(x => x.ID == _view.SelectedServiceID);
 
             if (serviceBeforeUpdate == null)
@@ -134,6 +138,8 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Services
         private void DeleteService(object sender, EventArgs e)
         {
             if (!_currentUser.HasPermission(Utilities.Permissions.PermissionTabs.Services, Utilities.Permissions.PermissionType.AllowEdit)) return;
+
+            if (_view.SelectedServiceID <= 0) return;
 
             var service = _servicesList.FirstOrDefault(x => x.ID == _view.SelectedServiceID);
 
@@ -169,7 +175,7 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.Services
             else if (_view.InactiveServicesRadioButtonStatus)
                 filteredServices = filteredServices.Where(x => !x.IsActive).ToList();
 
-            return filteredServices;
+            return filteredServices ?? new List<Domain.Entities.Services>();
         }
 
         private bool IsServiceInvalid(Domain.Entities.Services service)

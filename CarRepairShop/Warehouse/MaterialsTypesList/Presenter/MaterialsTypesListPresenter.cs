@@ -100,7 +100,7 @@ namespace CarRepairShop.Warehouse.MaterialsTypesList.Presenter
 
             var materialType = _materialTypes.FirstOrDefault(mt => mt.ID == _view.SelectedID);
             var index = _materialTypes.FindIndex(x => x.ID == _view.SelectedID);
-            if (materialType == null || index < 0) return;
+            if (materialType == null || index <= 0) return;
 
             if (!_view.ConfirmAction(string.Format(Translations.MaterialsTypesList.DeleteConfirmationBody, materialType.Name), Translations.MaterialsTypesList.DeleteConfirmationTitle)) return;
 

@@ -6,6 +6,7 @@ using CarRepairShop.Utilities.Permissions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows.Forms;
 using Translations = CarRepairShop.Library.Texts;
 
 namespace CarRepairShop.Contractors.FuelTypesList.Presenter
@@ -16,6 +17,7 @@ namespace CarRepairShop.Contractors.FuelTypesList.Presenter
         private readonly IGenericRepository _genericRepo;
         private readonly ICurrentUserService _currentUser;
         private List<FuelTypes> _fuelTypes;
+        private bool _changesOccured;
 
         public FuelTypesListPresenter(IFuelTypesList view, IGenericRepository genericRepo, ICurrentUserService currentUser)
         {
@@ -23,6 +25,7 @@ namespace CarRepairShop.Contractors.FuelTypesList.Presenter
             _genericRepo = genericRepo;
             _currentUser = currentUser;
             _view.ChangesAccured = System.Windows.Forms.DialogResult.No;
+            _changesOccured = false;
 
             _fuelTypes = _genericRepo.GetAll<FuelTypes>().ToList();
             SubscribeToEvents();
@@ -35,6 +38,7 @@ namespace CarRepairShop.Contractors.FuelTypesList.Presenter
             _view.EditFuelTypeButtonClicked += EditType;
             _view.DeleteFuelTypeButtonClicked += DeleteType;
             _view.CloseButtonClicked += CloseForm;
+            _view.FormIsClosing += AssignChangeStatus;
         }
 
         private void LoadData(object sender, EventArgs e)
@@ -54,7 +58,7 @@ namespace CarRepairShop.Contractors.FuelTypesList.Presenter
             var newMaterialType = new FuelTypes { Name = name };
             if (_genericRepo.Insert(newMaterialType) > 0)
             {
-                _view.ChangesAccured = System.Windows.Forms.DialogResult.Yes;
+                _changesOccured = true;
                 _view.ShowMessage(string.Format(Translations.FuelTypesList.InsertSuccess, newMaterialType.Name));
                 _fuelTypes.Add(newMaterialType);
                 _view.LoadFuelTypesToGrid(_fuelTypes);
@@ -82,7 +86,7 @@ namespace CarRepairShop.Contractors.FuelTypesList.Presenter
             fuelType.Name = newName;
             if (_genericRepo.Update(fuelType))
             {
-                _view.ChangesAccured = System.Windows.Forms.DialogResult.Yes;
+                _changesOccured = true;
                 _view.ShowMessage(Translations.FuelTypesList.EditSuccess);
                 _fuelTypes[index] = fuelType;
                 _view.LoadFuelTypesToGrid(_fuelTypes);
@@ -105,13 +109,13 @@ namespace CarRepairShop.Contractors.FuelTypesList.Presenter
             }
 
             var index = _fuelTypes.FindIndex(x => x.ID == _view.SelectedID);
-            if (fuelType == null || index < 0) return;
+            if (fuelType == null || index <= 0) return;
 
             if (!_view.ConfirmAction(string.Format(Translations.FuelTypesList.DeleteConfirmationBody, fuelType.Name), Translations.FuelTypesList.DeleteConfirmationTitle)) return;
 
             if (_genericRepo.Delete(fuelType))
             {
-                _view.ChangesAccured = System.Windows.Forms.DialogResult.Yes;
+                _changesOccured = true;
                 _view.ShowMessage(string.Format(Translations.FuelTypesList.DeleteSuccess, fuelType.Name));
                 _fuelTypes.Remove(fuelType);
                 _view.LoadFuelTypesToGrid(_fuelTypes);
@@ -121,5 +125,9 @@ namespace CarRepairShop.Contractors.FuelTypesList.Presenter
         }
 
         private void CloseForm(object sender, EventArgs e) => _view.CloseForm();
+
+        private void AssignChangeStatus(object sender, FormClosingEventArgs e) => _view.ChangesAccured = _changesOccured
+            ? DialogResult.Yes
+            : DialogResult.No;
     }
 }

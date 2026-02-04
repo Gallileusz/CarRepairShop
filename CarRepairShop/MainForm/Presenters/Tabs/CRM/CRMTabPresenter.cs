@@ -142,6 +142,8 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.CRM
             if (!_currentUserService.HasPermission(Utilities.Permissions.PermissionTabs.CRM, Utilities.Permissions.PermissionType.AllowEdit)) return;
 
             var id = _view.SelectedCRMTaskID;
+            if (id <= 0) return;
+
             var taskBeforeUpdate = _crms.Where(x => x.TaskID == id).FirstOrDefault();
             var taskMappingsBeforeUpdate = _crmServices.Where(x => x.TaskID == id).ToList();
 
@@ -202,6 +204,8 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.CRM
             }
 
             if (!_view.ConfirmAction(Translations.MainView.CRM.DeleteConfirmBody, Translations.MainView.CRM.DeleteConfirmTitle)) return;
+
+            if (_view.SelectedCRMTaskID <= 0) return;
 
             var crm = _crms.FirstOrDefault(c => c.TaskID == _view.SelectedCRMTaskID);
             var serviceMappings = _crmServices.Where(cs => cs.TaskID == _view.SelectedCRMTaskID).ToList();
@@ -275,7 +279,7 @@ namespace CarRepairShop.MainForm.Presenters.Tabs.CRM
                     .Where(crm => !crm.Completed)
                     .ToList();
 
-            return filteredModels;
+            return filteredModels ?? new List<CRM_Model>();
         }
     }
 }
